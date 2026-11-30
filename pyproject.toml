@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-live-chat-reader"
+version = "0.1.0"
+description = "Read YouTube Live chat messages individually through a read-only MCP server."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kalyelton Vieira" }]
+keywords = ["youtube", "live-chat", "mcp", "grpc", "streaming"]
+dependencies = [
+  "mcp>=1.13,<3",
+  "grpcio>=1.76,<2",
+  "httpx>=0.28,<1",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+youtube-live-chat-reader = "youtube_live_chat_reader.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+youtube_live_chat_reader = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
