@@ -23,6 +23,7 @@ dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 
 [project.scripts]
 youtube-live-chat-reader = "youtube_live_chat_reader.server:main"
+youtube-live-chat-reader-ui = "youtube_live_chat_reader.web_ui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
