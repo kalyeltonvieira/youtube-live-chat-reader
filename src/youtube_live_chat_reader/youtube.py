@@ -74,7 +74,8 @@ def resolve_live_broadcast(video_url: str) -> LiveBroadcast:
     params = {"part": "snippet,liveStreamingDetails", "id": video_id}
     headers = {}
     if auth_kind == "api_key":
-        params["key"] = credential
+        # Keep API keys out of request URLs so HTTP logs cannot expose the credential.
+        headers["x-goog-api-key"] = credential
     else:
         headers["Authorization"] = f"Bearer {credential}"
 
