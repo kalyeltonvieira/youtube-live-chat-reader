@@ -92,6 +92,8 @@ class LiveChatStream:
                         if self.stop_event.is_set():
                             break
                         received = True
+                        # Reset backoff after a healthy response; only repeated failures grow it.
+                        backoff = 1.0
                         self.on_status("connected", None)
                         if response.get("next_page_token"):
                             self._next_page_token = response["next_page_token"]
