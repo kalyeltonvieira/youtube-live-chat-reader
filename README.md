@@ -142,3 +142,21 @@ pytest
 ## License
 
 MIT. Consulte [LICENSE](LICENSE).
+
+
+## Painel fácil em português
+
+Não precisa usar o MCP Inspector para ler uma transmissão. No Windows, abra o arquivo **Abrir painel em português.bat** dentro da pasta do projeto. O navegador vai abrir uma tela simples:
+
+1. Cole o endereço de uma transmissão do YouTube.
+2. Clique em **Conectar e ler comentários**.
+3. Veja os comentários aparecerem na tela.
+4. Clique em **Parar leitura** quando terminar.
+
+O painel funciona somente no próprio computador, em `http://127.0.0.1:8765`. Ele lê mensagens e não publica, apaga ou modera comentários.
+
+Também é possível iniciar pelo terminal com:
+
+```powershell
+.\.venv\Scripts\python.exe -m youtube_live_chat_reader.web_ui
+```
