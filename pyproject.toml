@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Kalyelton Vieira" }]
 keywords = ["youtube", "live-chat", "mcp", "grpc", "streaming"]
 dependencies = [
-  "mcp>=1.13,<3",
+  "mcp>=1.13,<2",
   "grpcio>=1.76,<2",
   "httpx>=0.28,<1",
   "python-dotenv>=1.0,<2",
